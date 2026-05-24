@@ -1,0 +1,64 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 240 10% 3.9%;
+    --foreground: 0 0% 98%;
+    --muted: 240 3.7% 15.9%;
+    --muted-foreground: 240 5% 64.9%;
+    --border: 240 3.7% 15.9%;
+    --card: 240 10% 3.9%;
+  }
+
+  /* Light theme */
+  :root:not(.dark) {
+    --background: 0 0% 100%;
+    --foreground: 224 71.4% 4.1%;
+    --muted: 220 14.3% 95.9%;
+    --muted-foreground: 220 8.9% 46.1%;
+    --border: 220 13% 91%;
+    --card: 0 0% 100%;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-slate-50 text-slate-900 antialiased selection:bg-brand-500/20 selection:text-brand-600 transition-colors duration-300;
+    @apply dark:bg-slate-950 dark:text-slate-100 dark:selection:bg-brand-500/30 dark:selection:text-brand-100;
+  }
+
+  /* Custom scrollbar for modern visual aesthetic */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply rounded-full bg-slate-300 hover:bg-slate-400 dark:bg-slate-800 dark:hover:bg-slate-700 transition-colors;
+  }
+}
+
+@layer utilities {
+  .glass-card {
+    @apply bg-white/70 border border-slate-200/50 backdrop-blur-xl shadow-lg shadow-slate-900/5 transition-all duration-300;
+    @apply dark:bg-slate-900/60 dark:border-slate-800/80 dark:shadow-none;
+  }
+
+  .glass-card-hover {
+    @apply hover:border-slate-300/50 hover:bg-white/90 hover:shadow-xl hover:shadow-brand-500/5 hover:-translate-y-1;
+    @apply dark:hover:border-slate-700 dark:hover:bg-slate-900/80 dark:hover:shadow-none;
+  }
+
+  .glow-mesh {
+    @apply absolute pointer-events-none -z-10 rounded-full blur-[100px] opacity-30 dark:opacity-20 animate-pulse-slow;
+  }
+}
+
